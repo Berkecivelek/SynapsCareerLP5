@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KariyerAI – Kariyerini Yapay Zekayla Şekillendir</title>
+<meta name="description" content="CV Builder, CV Doctor ve AI Mülakat Koçu ile kariyerini bir üst seviyeye taşı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--p9:#1a0a3d;--p8:#2d1065;--p7:#4a1fa0;--p6:#5e28c8;--p5:#7c3aed;--p4:#9d5df7;--p3:#c4a3fb;--p1:#f0e8ff;
+--o5:#f97316;--o4:#fb923c;--o3:#fdba74;
+--w:#ffffff;--g50:#fafafa;--g100:#f5f5f5;--g200:#e5e5e5;--g400:#a3a3a3;--g500:#737373;--g600:#525252;--g800:#262626;--g900:#171717;
+--fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+--gh:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(249,115,22,.32) 0%,transparent 55%),radial-gradient(ellipse 70% 60% at 80% 5%,rgba(124,58,237,.38) 0%,transparent 55%),#fafafa;
+--gc:linear-gradient(135deg,#f97316 0%,#7c3aed 50%,#4a1fa0 100%);
+--gcard:linear-gradient(135deg,#5e28c8 0%,#7c3aed 50%,#f97316 100%);
+--shadow-sm:0 2px 8px rgba(0,0,0,.06);--shadow-md:0 8px 32px rgba(0,0,0,.10);--shadow-lg:0 20px 60px rgba(0,0,0,.15);--shadow-p:0 8px 32px rgba(124,58,237,.25);
+--r-sm:8px;--r-md:16px;--r-lg:24px;--r-xl:40px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:#fff;color:var(--g900);line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:68px;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.logo{font-family:var(--fd);font-weight:800;font-size:1.4rem;color:var(--g900);text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--p5)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--g600);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--p6)}
+.nav-r{display:flex;gap:.75rem;align-items:center}
+.btn-ghost{font-family:var(--fb);font-size:.9rem;font-weight:500;color:var(--g600);background:transparent;border:1.5px solid var(--g200);border-radius:50px;padding:.5rem 1.2rem;cursor:pointer;transition:all .2s;text-decoration:none}
+.btn-ghost:hover{border-color:var(--p4);color:var(--p6)}
+.btn-primary{font-family:var(--fb);font-size:.9rem;font-weight:600;color:#fff;background:var(--p6);border:none;border-radius:50px;padding:.55rem 1.4rem;cursor:pointer;transition:all .2s;text-decoration:none;box-shadow:0 4px 14px rgba(94,40,200,.3)}
+.btn-primary:hover{background:var(--p7);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{width:22px;height:2px;background:var(--g800);border-radius:2px;transition:all .3s;display:block}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--gh);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 5% 80px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.blob1{width:500px;height:400px;background:radial-gradient(ellipse,rgba(249,115,22,.28) 0%,transparent 70%);top:-80px;left:-80px;animation:floatY 6s ease-in-out infinite}
+.blob2{width:500px;height:400px;background:radial-gradient(ellipse,rgba(124,58,237,.28) 0%,transparent 70%);top:-40px;right:-60px;animation:floatY 8s ease-in-out infinite 2s}
+.hero-content{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);color:var(--p6);font-size:.8rem;font-weight:600;padding:.35rem 1rem;border-radius:50px;margin-bottom:2rem;letter-spacing:.05em;text-transform:uppercase}
+.badge::before{content:'✦'}
+.who-tabs{display:flex;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);border-radius:50px;padding:4px;gap:0;border:1.5px solid rgba(255,255,255,.8);margin-bottom:2rem;width:fit-content;margin-left:auto;margin-right:auto}
+.who-tab{padding:.5rem 1.5rem;border-radius:50px;border:none;background:transparent;font-size:.85rem;font-weight:500;color:var(--g600);cursor:pointer;transition:all .2s;font-family:var(--fb)}
+.who-tab.active{background:#fff;color:var(--p7);font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h1{font-family:var(--fd);font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-.03em;color:var(--g900);max-width:900px;margin-bottom:1.5rem}
+h1 .ac{color:var(--p6)}
+h1 .ao{color:var(--o5)}
+.hero-sub{font-size:1.15rem;color:var(--g600);max-width:560px;margin:0 auto 2.5rem;font-weight:400}
+.hero-acts{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-hp{font-family:var(--fb);font-weight:600;font-size:1rem;color:#fff;background:var(--p6);border:none;border-radius:50px;padding:.85rem 2rem;cursor:pointer;transition:all .25s;text-decoration:none;box-shadow:0 8px 24px rgba(94,40,200,.35);display:inline-flex;align-items:center;gap:.5rem}
+.btn-hp:hover{background:var(--p7);transform:translateY(-2px);box-shadow:0 12px 32px rgba(94,40,200,.45)}
+.btn-hs{font-family:var(--fb);font-weight:500;font-size:1rem;color:var(--g700);background:rgba(255,255,255,.8);border:1.5px solid var(--g200);border-radius:50px;padding:.85rem 2rem;cursor:pointer;transition:all .25s;text-decoration:none;backdrop-filter:blur(10px);display:inline-flex;align-items:center;gap:.5rem}
+.btn-hs:hover{border-color:var(--p3);color:var(--p6);transform:translateY(-2px)}
+.stats-row{display:flex;gap:1.25rem;justify-content:center;flex-wrap:wrap;margin-top:3rem}
+.stat-chip{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border:1.5px solid rgba(255,255,255,.9);border-radius:var(--r-md);padding:1rem 1.5rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.06);min-width:110px}
+.stat-num{font-family:var(--fd);font-size:1.7rem;font-weight:800;color:var(--p6)}
+.stat-lbl{font-size:.7rem;color:var(--g400);font-weight:500;margin-top:.1rem}
+
+/* SECTIONS */
+section{padding:100px 5%}
+.sec-lbl{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--p6);background:var(--p1);border-radius:50px;padding:.3rem 1rem;margin-bottom:1.25rem}
+h2.sec{font-family:var(--fd);font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--g900);line-height:1.1;letter-spacing:-.025em;margin-bottom:1rem}
+.sec-sub{font-size:1.05rem;color:var(--g500);max-width:560px}
+.tc{text-align:center}
+.mxa{margin-left:auto;margin-right:auto}
+
+/* PRODUCT BLOCKS */
+.prod-block{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:80px 0}
+.prod-block+.prod-block{border-top:1px solid var(--g100)}
+.prod-block.rev{direction:rtl}
+.prod-block.rev>*{direction:ltr}
+.prod-visual{background:var(--gcard);border-radius:var(--r-lg);min-height:320px;display:flex;align-items:center;justify-content:center;overflow:hidden;animation:floatY 4s ease-in-out infinite}
+.screen{background:#fff;border-radius:12px;width:82%;padding:1.4rem;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--g100)}
+.sh-logo{width:22px;height:22px;background:var(--p6);border-radius:5px;flex-shrink:0}
+.sh-t{font-size:.72rem;font-weight:600;color:var(--g600);font-family:var(--fb)}
+.ln{height:8px;background:var(--g100);border-radius:4px;margin-bottom:6px}
+.ln.p{background:rgba(124,58,237,.15)}
+.ln.s{width:55%}
+.ln.m{width:75%}
+.score-row{background:var(--p1);border-radius:8px;padding:.7rem;margin-top:.7rem;display:flex;align-items:center;justify-content:space-between}
+.score-lbl{font-size:.68rem;color:var(--p6);font-weight:600;font-family:var(--fb)}
+.score-val{font-family:var(--fd);font-size:1.3rem;font-weight:800;color:var(--p7)}
+.mini-btn{background:var(--p6);color:#fff;border-radius:6px;padding:7px 13px;font-size:.7rem;font-weight:600;font-family:var(--fb);margin-top:.7rem;display:inline-block}
+.prod-num{font-family:var(--fd);font-size:4rem;font-weight:800;color:var(--g100);line-height:1;margin-bottom:-.75rem}
+.feat-list{list-style:none;margin-top:1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.feat-list li{display:flex;gap:.75rem;align-items:flex-start;font-size:.92rem;color:var(--g600)}
+.feat-list li::before{content:'✓';color:var(--p5);font-weight:700;flex-shrink:0;margin-top:.1rem}
+.cta-row{display:flex;gap:1rem;margin-top:1.75rem;flex-wrap:wrap}
+
+/* GRADIENT SECTION */
+.grad-sec{background:var(--gc);padding:80px 5%}
+.grad-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1100px;margin:0 auto}
+.grad-steps{display:flex;flex-direction:column;gap:1.25rem}
+.grad-step{background:rgba(255,255,255,.1);border-radius:var(--r-md);padding:1.25rem;backdrop-filter:blur(10px);display:flex;gap:1.25rem;align-items:flex-start}
+.gs-num{width:40px;height:40px;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:800;font-size:.95rem;flex-shrink:0}
+.gs-t{font-family:var(--fd);color:#fff;font-size:1rem;margin-bottom:.25rem}
+.gs-p{font-size:.85rem;color:rgba(255,255,255,.65);line-height:1.6}
+.prod-pills{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+.pill{display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:50px;padding:.55rem 1.2rem;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .2s;backdrop-filter:blur(10px)}
+.pill:hover{background:rgba(255,255,255,.25)}
+
+/* METRICS */
+.metrics{background:var(--p9);padding:80px 5%}
+.met-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+.met-num{font-family:var(--fd);font-size:clamp(2.5rem,5vw,4rem);font-weight:800;color:var(--p3);line-height:1}
+.met-lbl{font-size:.9rem;color:rgba(255,255,255,.5);margin-top:.5rem}
+
+/* TESTIMONIALS */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.test-card{background:var(--g50);border:1.5px solid var(--g100);border-radius:var(--r-md);padding:1.75rem;transition:all .3s}
+.test-card:hover{border-color:var(--p3);box-shadow:var(--shadow-md)}
+.test-card.hi{border-color:var(--p3);box-shadow:var(--shadow-p)}
+.stars{color:#f59e0b;font-size:.85rem;margin-bottom:1rem;letter-spacing:2px}
+.test-txt{font-size:.9rem;color:var(--g700);line-height:1.7;margin-bottom:1.25rem;font-style:italic}
+.test-auth{display:flex;align-items:center;gap:.75rem}
+.ava{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--p6);font-size:.9rem;flex-shrink:0}
+.auth-name{font-size:.88rem;font-weight:600;color:var(--g800)}
+.auth-role{font-size:.78rem;color:var(--g400)}
+
+/* FAQ */
+.faq-wrap{max-width:700px;margin:3rem auto 0;display:flex;flex-direction:column;gap:1rem}
+.faq-item{background:#fff;border:1.5px solid var(--g100);border-radius:var(--r-md);overflow:hidden;transition:all .2s}
+.faq-item.open{border-color:var(--p3);box-shadow:var(--shadow-sm)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.5rem;cursor:pointer;font-weight:600;font-size:.95rem;color:var(--g800);gap:1rem;user-select:none}
+.faq-icon{width:22px;height:22px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;transition:all .3s;color:var(--p6);font-weight:700}
+.faq-item.open .faq-icon{background:var(--p1);transform:rotate(45deg)}
+.faq-a{font-size:.88rem;color:var(--g500);line-height:1.7;padding:0 1.5rem 1.25rem;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* CTA BANNER */
+.cta-ban{background:var(--gc);border-radius:var(--r-xl);padding:4rem 3rem;text-align:center;margin:0 5% 5rem;position:relative;overflow:hidden}
+.cta-ban h2{font-family:var(--fd);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:#fff;margin-bottom:1rem;position:relative;z-index:1}
+.cta-ban p{color:rgba(255,255,255,.8);font-size:1rem;margin-bottom:2rem;position:relative;z-index:1}
+.cta-acts{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-wh{background:#fff;color:var(--p7);border:none;border-radius:50px;padding:.85rem 2rem;font-weight:700;font-size:.95rem;font-family:var(--fb);cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+.btn-wh:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+
+/* FOOTER */
+footer{background:var(--p9);color:rgba(255,255,255,.7)}
+.ft-nl{background:var(--p8);margin:0 2rem;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.ft-social{display:flex;gap:.5rem}
+.soc{width:36px;height:36px;border-radius:var(--r-sm);background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:.8rem;transition:all .2s;font-weight:700}
+.soc:hover{background:var(--p6)}
+.ft-nl-txt{font-size:.85rem;color:rgba(255,255,255,.7)}
+.ft-badge{background:var(--gc);border-radius:var(--r-sm);padding:.5rem 1rem;font-size:.8rem;font-weight:600;color:#fff;white-space:nowrap}
+.ft-main{padding:3rem 4rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem}
+.ft-logo{font-family:var(--fd);font-size:1.5rem;font-weight:800;color:#fff;display:flex;align-items:center;gap:.5rem;margin-bottom:1rem}
+.ft-logo-ic{width:30px;height:30px;background:var(--p6);border-radius:7px;display:flex;align-items:center;justify-content:center}
+.ft-desc{font-size:.85rem;line-height:1.7;color:rgba(255,255,255,.5);max-width:260px}
+.ft-addr{font-size:.75rem;color:rgba(255,255,255,.3);margin-top:.5rem;line-height:1.6}
+.ft-col h4{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:1rem}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.ft-col ul a{color:rgba(255,255,255,.55);font-size:.85rem;text-decoration:none;transition:color .2s}
+.ft-col ul a:hover{color:#fff}
+.ft-bot{border-top:1px solid rgba(255,255,255,.08);padding:1.25rem 4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.ft-bot p{font-size:.78rem;color:rgba(255,255,255,.35)}
+.ft-bot-links{display:flex;gap:1.5rem}
+.ft-bot-links a{font-size:.78rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+.ft-bot-links a:hover{color:rgba(255,255,255,.7)}
+
+/* ANIMATIONS */
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fu{opacity:0;animation:fadeUp .7s ease forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+.obs{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.obs.vis{opacity:1;transform:translateY(0)}
+
+/* BG VARIANTS */
+.bg-gray{background:var(--g50)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .prod-block,.grad-inner{grid-template-columns:1fr;gap:2.5rem}
+  .prod-block.rev{direction:ltr}
+  .met-grid,.test-grid{grid-template-columns:1fr}
+  .ft-main{grid-template-columns:1fr 1fr;gap:2rem;padding:2rem}
+  .ft-bot{flex-direction:column;text-align:center;padding:1rem 2rem}
+  .ft-nl{margin:0;border-radius:0}
+}
+@media(max-width:640px){
+  nav{padding:0 4%}
+  .nav-links{display:none;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:#fff;padding:1.5rem 5%;border-bottom:1px solid var(--g200);z-index:99}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  section{padding:60px 4%}
+  .cta-ban{margin:0 0 3rem;border-radius:0}
+  .ft-main{grid-template-columns:1fr;padding:2rem}
+  h1{font-size:2.6rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Kariyer<span>AI</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="cv-builder.html">CV Builder</a></li>
+    <li><a href="cv-doctor.html">CV Doctor</a></li>
+    <li><a href="mulakat-kocu.html">AI Mülakat Koçu</a></li>
+    <li><a href="#sss">SSS</a></li>
+  </ul>
+  <div class="nav-r">
+    <a href="#" class="btn-ghost">Giriş Yap</a>
+    <a href="#baslayalim" class="btn-primary">Ücretsiz Dene →</a>
+    <button class="hamburger" id="ham" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="hero-content">
+    <div class="who-tabs">
+      <button class="who-tab active" onclick="setTab(this)">İş Arıyorum</button>
+      <button class="who-tab" onclick="setTab(this)">Kariyer Değişikliği</button>
+      <button class="who-tab" onclick="setTab(this)">Yeni Mezunum</button>
+    </div>
+    <div class="badge fu">Yapay Zeka Destekli Kariyer Platformu</div>
+    <h1 class="fu d1">Kariyerini<br><span class="ac">Yapay Zeka</span>yla<br><span class="ao">Şekillendir</span></h1>
+    <p class="hero-sub fu d2">CV'nden mülakat hazırlığına, her adımda seni destekleyen akıllı kariyer araçları. Hayalindeki işe bir adım daha yaklaş.</p>
+    <div class="hero-acts fu d3">
+      <a href="#urunler" class="btn-hp">🚀 Hemen Başla</a>
+      <a href="#nasil" class="btn-hs">Nasıl Çalışır?</a>
+    </div>
+    <div class="stats-row fu d4">
+      <div class="stat-chip"><div class="stat-num">%75</div><div class="stat-lbl">2. Görüşme Başarısı</div></div>
+      <div class="stat-chip"><div class="stat-num">2.000+</div><div class="stat-lbl">Mülakat Koçluğu</div></div>
+      <div class="stat-chip"><div class="stat-num">75+</div><div class="stat-lbl">Pozisyon</div></div>
+      <div class="stat-chip"><div class="stat-num">4.9★</div><div class="stat-lbl">Kullanıcı Puanı</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR EVERYONE -->
+<section id="urunler" style="background:var(--g50);padding:80px 5% 0">
+  <div class="obs tc" style="margin-bottom:3rem">
+    <span class="sec-lbl">HERKES İÇİN AI</span>
+    <h2 class="sec mxa" style="max-width:620px">İki taraf için de güçlü ve özgün çözümler</h2>
+    <p class="sec-sub mxa tc" style="margin-top:.75rem">Adayları ve işverenleri doğru anda buluşturan yapay zeka araçları.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section style="background:#fff;padding:0 5%">
+  <!-- CV BUILDER -->
+  <div class="prod-block obs">
+    <div class="prod-visual" style="background:var(--gcard)">
+      <div class="screen">
+        <div class="sh"><div class="sh-logo"></div><span class="sh-t">CV Builder – Kişisel Bilgiler</span></div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:.6rem">
+          <div style="background:var(--p6);border-radius:6px;padding:.75rem">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.3);margin:0 auto .5rem"></div>
+            <div style="height:5px;background:rgba(255,255,255,.3);border-radius:3px;margin-bottom:4px"></div>
+            <div style="height:5px;background:rgba(255,255,255,.2);border-radius:3px;width:60%;margin-bottom:4px"></div>
+            <div style="height:5px;background:rgba(255,255,255,.25);border-radius:3px;margin-bottom:4px"></div>
+          </div>
+          <div>
+            <div class="ln" style="width:80%;height:10px"></div>
+            <div class="ln s"></div>
+            <div style="height:1px;background:var(--g100);margin:.5rem 0"></div>
+            <div style="font-size:.58rem;font-weight:700;text-transform:uppercase;color:var(--p6);margin-bottom:.3rem;font-family:var(--fb)">Deneyim</div>
+            <div class="ln p" style="width:90%"></div>
+            <div class="ln m"></div>
+            <div class="ln s"></div>
+            <div style="font-size:.58rem;font-weight:700;text-transform:uppercase;color:var(--p6);margin:.4rem 0 .3rem;font-family:var(--fb)">Beceriler</div>
+            <div style="display:flex;gap:3px"><div style="width:30px;height:12px;background:var(--p1);border-radius:3px"></div><div style="width:40px;height:12px;background:var(--p1);border-radius:3px"></div><div style="width:28px;height:12px;background:var(--p1);border-radius:3px"></div></div>
+          </div>
+        </div>
+        <div class="score-row"><span class="score-lbl">CV Gücü</span><span class="score-val">92/100</span></div>
+        <span class="mini-btn">CV'yi İndir →</span>
+      </div>
+    </div>
+    <div>
+      <div class="prod-num">01</div>
+      <span class="sec-lbl">CV BUILDER</span>
+      <h2 class="sec" style="font-size:clamp(1.6rem,3vw,2.2rem)">Dakikalar içinde <span style="color:var(--p6)">etkileyici</span> bir CV oluştur</h2>
+      <p class="sec-sub">ATS uyumlu, yapay zeka destekli, 50+ şablonla profesyonel CV'ni saniyeler içinde hazırla.</p>
+      <ul class="feat-list">
+        <li>ATS uyumlu profesyonel CV formatı</li>
+        <li>50+ sektöre özel şablon</li>
+        <li>AI destekli içerik önerileri</li>
+        <li>PDF, Word ve LinkedIn dışa aktarma</li>
+      </ul>
+      <div class="cta-row">
+        <a href="cv-builder.html" class="btn-hp">📄 CV Oluştur →</a>
+        <a href="cv-builder.html" class="btn-hs">Örnekleri Gör</a>
+      </div>
+    </div>
+  </div>
+
+  <hr style="border:none;border-top:1px solid var(--g100)">
+
+  <!-- CV DOCTOR -->
+  <div class="prod-block rev obs">
+    <div>
+      <div class="prod-num">02</div>
+      <span class="sec-lbl">CV DOCTOR</span>
+      <h2 class="sec" style="font-size:clamp(1.6rem,3vw,2.2rem)">CV'ni yapay zekayla <span style="color:var(--o5)">analiz et</span> ve güçlendir</h2>
+      <p class="sec-sub">CV Doctor mevcut CV'ni detaylıca inceler, zayıf noktaları tespit eder ve önerir.</p>
+      <ul class="feat-list">
+        <li>Derin ve kapsamlı CV analizi</li>
+        <li>Pozisyona özel iyileştirme önerileri</li>
+        <li>ATS uyumluluk skoru</li>
+        <li>Çoklu dil desteği</li>
+      </ul>
+      <div class="cta-row">
+        <a href="cv-doctor.html" class="btn-hp" style="background:var(--o5);box-shadow:0 8px 24px rgba(249,115,22,.35)">🩺 CV'mi Analiz Et →</a>
+        <a href="cv-doctor.html" class="btn-hs">Nasıl Çalışır?</a>
+      </div>
+    </div>
+    <div class="prod-visual" style="background:linear-gradient(135deg,#f97316,#ec4899,#7c3aed)">
+      <div class="screen">
+        <div class="sh"><div class="sh-logo" style="background:var(--o5)"></div><span class="sh-t">CV Doctor – Analiz Raporu</span></div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:.6rem">
+          <div style="font-size:.65rem;color:var(--g400);font-family:var(--fb)">Genel Skor</div>
+          <div style="font-family:var(--fd);font-size:.95rem;font-weight:800;color:var(--o5)">68/100</div>
+        </div>
+        <div style="background:var(--g100);border-radius:4px;height:5px;margin-bottom:.75rem"><div style="width:68%;height:100%;background:var(--o5);border-radius:4px"></div></div>
+        <div class="ln" style="width:90%"></div><div class="ln s" style="background:rgba(249,115,22,.2)"></div><div class="ln" style="width:75%"></div>
+        <div style="background:#fff7ed;border-radius:7px;padding:.55rem;margin-top:.55rem;font-size:.65rem;color:var(--o5);font-weight:600;font-family:var(--fb)">⚡ 3 kritik iyileştirme bulundu</div>
+        <span class="mini-btn" style="background:var(--o5)">Raporu Gör →</span>
+      </div>
+    </div>
+  </div>
+
+  <hr style="border:none;border-top:1px solid var(--g100)">
+
+  <!-- MULAKAT KOCU -->
+  <div class="prod-block obs">
+    <div class="prod-visual" style="background:linear-gradient(135deg,#4a1fa0,#7c3aed,#f97316)">
+      <div class="screen" style="background:var(--p9);border-radius:12px">
+        <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:.75rem;margin-bottom:.6rem">
+          <div style="font-size:.6rem;font-weight:700;text-transform:uppercase;color:var(--p3);margin-bottom:.3rem;font-family:var(--fb)">🤖 AI Koç Soruyor</div>
+          <div style="height:7px;background:rgba(255,255,255,.15);border-radius:3px;margin-bottom:4px"></div>
+          <div style="height:7px;background:rgba(255,255,255,.1);border-radius:3px;width:70%"></div>
+        </div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:.75rem;margin-bottom:.6rem">
+          <div style="font-size:.6rem;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.3rem;font-family:var(--fb)">🎙️ Senin Cevabın</div>
+          <div style="height:7px;background:rgba(255,255,255,.12);border-radius:3px;margin-bottom:4px"></div>
+          <div style="height:7px;background:rgba(255,255,255,.08);border-radius:3px;width:80%"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem">
+          <div style="background:rgba(255,255,255,.06);border-radius:7px;padding:.5rem;text-align:center"><div style="font-family:var(--fd);font-size:1rem;font-weight:800;color:var(--p3)">88</div><div style="font-size:.55rem;color:rgba(255,255,255,.4);font-family:var(--fb)">Yapı</div></div>
+          <div style="background:rgba(255,255,255,.06);border-radius:7px;padding:.5rem;text-align:center"><div style="font-family:var(--fd);font-size:1rem;font-weight:800;color:var(--p3)">72</div><div style="font-size:.55rem;color:rgba(255,255,255,.4);font-family:var(--fb)">Etki</div></div>
+          <div style="background:rgba(255,255,255,.06);border-radius:7px;padding:.5rem;text-align:center"><div style="font-family:var(--fd);font-size:1rem;font-weight:800;color:var(--o3)">95</div><div style="font-size:.55rem;color:rgba(255,255,255,.4);font-family:var(--fb)">Özgün.</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="prod-num">03</div>
+      <span class="sec-lbl">AI MÜLAKAT KOÇU</span>
+      <h2 class="sec" style="font-size:clamp(1.6rem,3vw,2.2rem)">Gerçekçi <span style="color:var(--p6)">mülakat simülasyonuyla</span> hazırlan</h2>
+      <p class="sec-sub">Sektörüne özel sorular, anlık geribildirim, gelişim takibi. Her oturumda daha iyi ol.</p>
+      <ul class="feat-list">
+        <li>Gerçekçi AI destekli mülakat simülasyonu</li>
+        <li>Sektöre ve pozisyona özel soru bankası</li>
+        <li>Detaylı performans değerlendirmesi</li>
+        <li>Türkçe, İngilizce ve daha fazla dil</li>
+      </ul>
+      <div class="cta-row">
+        <a href="mulakat-kocu.html" class="btn-hp">🎙️ Mülakata Hazırlan →</a>
+        <a href="mulakat-kocu.html" class="btn-hs">Örnek Soru Gör</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NASIL CALISIR -->
+<section class="grad-sec" id="nasil">
+  <div class="grad-inner">
+    <div class="obs">
+      <span class="sec-lbl" style="background:rgba(255,255,255,.2);color:#fff">SYNAPS EKOSİSTEMİ</span>
+      <h2 class="sec" style="color:#fff;max-width:420px">Yapay zeka ile kalıcı bir iz bırak</h2>
+      <p style="color:rgba(255,255,255,.75);margin-top:1rem;font-size:1rem;line-height:1.7">KariyerAI, kariyer yolculuğunun her adımında yanında.</p>
+      <div class="prod-pills">
+        <a href="cv-builder.html" class="pill">📄 CV Builder <span style="opacity:.7;font-size:.7rem">↗</span></a>
+        <a href="cv-doctor.html" class="pill">🩺 CV Doctor <span style="opacity:.7;font-size:.7rem">↗</span></a>
+        <a href="mulakat-kocu.html" class="pill">🎙️ Mülakat Koçu <span style="opacity:.7;font-size:.7rem">↗</span></a>
+      </div>
+    </div>
+    <div class="grad-steps obs">
+      <div class="grad-step"><div class="gs-num">1</div><div><div class="gs-t">CV'ni Yükle ya da Oluştur</div><p class="gs-p">Sıfırdan oluştur ya da mevcut CV'ni yükle. AI hemen analiz eder.</p></div></div>
+      <div class="grad-step"><div class="gs-num">2</div><div><div class="gs-t">Yapay Zeka Analizi Al</div><p class="gs-p">CV Doctor güçlü ve zayıf noktaları tespit eder, iyileştirme önerir.</p></div></div>
+      <div class="grad-step"><div class="gs-num">3</div><div><div class="gs-t">Mülakata Hazırlan</div><p class="gs-p">AI koçunla pratik yap, geribildirim al, işe gir.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics">
+  <div class="obs tc" style="margin-bottom:3rem">
+    <span class="sec-lbl" style="background:rgba(255,255,255,.1);color:var(--p3)">METRİKLER</span>
+    <h2 class="sec" style="color:#fff">Rakamlar kendi adına konuşuyor</h2>
+  </div>
+  <div class="met-grid obs">
+    <div><div class="met-num">%75</div><div class="met-lbl">2. görüşmeye geçme oranı artışı</div></div>
+    <div><div class="met-num">2.000+</div><div class="met-lbl">Tamamlanan mülakat koçluğu</div></div>
+    <div><div class="met-num">75+</div><div class="met-lbl">Farklı pozisyon ve sektör</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="obs tc">
+    <span class="sec-lbl">KULLANICI DENEYİMLERİ</span>
+    <h2 class="sec">En parlak adaylar tarafından sevildi ❤️</h2>
+  </div>
+  <div class="test-grid obs">
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p class="test-txt">"Mülakat sürecinde ne yapacağımı bilmiyordum. AI Mülakat Koçu ile 3 oturum sonra kendime güvenmeye başladım. İş teklifini aldım!"</p>
+      <div class="test-auth"><div class="ava" style="background:linear-gradient(135deg,#ddd6fe,#c4b5fd)">L</div><div><div class="auth-name">Leyla M.</div><div class="auth-role">Junior Pazarlama • İstanbul</div></div></div>
+    </div>
+    <div class="test-card hi">
+      <div class="stars">★★★★★</div>
+      <p class="test-txt">"CV Doctor benim CV'mde fark etmediğim kritik hataları buldu. Aynı CV'yi düzelttikten sonra çağrılan mülakat sayısı 3 katına çıktı."</p>
+      <div class="test-auth"><div class="ava" style="background:linear-gradient(135deg,#bfdbfe,#93c5fd)">K</div><div><div class="auth-name">Kerem A.</div><div class="auth-role">Yazılım Geliştirici • Ankara</div></div></div>
+    </div>
+    <div class="test-card">
+      <div class="stars">★★★★★</div>
+      <p class="test-txt">"CV Builder ile sıfırdan CV oluşturdum. Şablon seçenekleri çok şık ve AI'nın içerik önerileri sayesinde çok daha profesyonel göründü."</p>
+      <div class="test-auth"><div class="ava" style="background:linear-gradient(135deg,#fde68a,#fcd34d)">Z</div><div><div class="auth-name">Zeynep K.</div><div class="auth-role">Yeni Mezun • İzmir</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-gray" id="sss">
+  <div class="obs tc"><span class="sec-lbl">SSS</span><h2 class="sec">Merak ettiğin her şeyi netleştir</h2></div>
+  <div class="faq-wrap obs">
+    <div class="faq-item open"><div class="faq-q">KariyerAI'yi neden kullanmalıyım? <span class="faq-icon">+</span></div><div class="faq-a">KariyerAI, mülakat sürecini hızlandırır, esneklik sağlar ve adayları tarafsız biçimde değerlendirmene yardımcı olur. Aynı zamanda sana zaman ve para kazandırır.</div></div>
+    <div class="faq-item"><div class="faq-q">Hangi cihazlarda çalışır? <span class="faq-icon">+</span></div><div class="faq-a">KariyerAI web tabanlıdır; bilgisayar, tablet ve mobil cihazlarda sorunsuz çalışır. Herhangi bir uygulama indirmen gerekmez.</div></div>
+    <div class="faq-item"><div class="faq-q">Mülakat kayıtları ne kadar süre saklanır? <span class="faq-icon">+</span></div><div class="faq-a">Mülakat kayıtları ve analizlerin seçtiğin plana bağlı olarak 1 hafta ile 6 ay arasında saklanır.</div></div>
+    <div class="faq-item"><div class="faq-q">Yapay zeka değerlendirmesi nasıl çalışır? <span class="faq-icon">+</span></div><div class="faq-a">AI modellerimiz ses tonu, içerik kalitesi, yanıt süresi ve anahtar kelime analizi gibi çok boyutlu kriterlerle değerlendirme yapar.</div></div>
+    <div class="faq-item"><div class="faq-q">Gizlilik ve güvenlik nasıl sağlanıyor? <span class="faq-icon">+</span></div><div class="faq-a">Tüm veriler şifreli olarak saklanır, KVKK ve GDPR uyumludur. Verilerinizi üçüncü taraflarla paylaşmayız.</div></div>
+    <div class="faq-item"><div class="faq-q">Deneme süresi var mı? <span class="faq-icon">+</span></div><div class="faq-a">Evet! Tüm ürünlerimizi ücretsiz deneyebilirsiniz. Ücretli planlara geçmeden önce platformu keşfet.</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-ban" id="baslayalim">
+  <h2>Seviye atlamaya hazır mısın? 🚀</h2>
+  <p>KariyerAI ile hayalindeki işe giden yolda ilk adımı at.</p>
+  <div class="cta-acts">
+    <a href="cv-builder.html" class="btn-wh">📄 CV Oluştur</a>
+    <a href="mulakat-kocu.html" class="btn-wh" style="background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.4)">🎙️ Mülakata Hazırlan</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-nl">
+    <div style="display:flex;align-items:center;gap:1rem">
+      <div class="ft-social"><a href="#" class="soc">in</a><a href="#" class="soc">ig</a><a href="#" class="soc">✕</a></div>
+      <span class="ft-nl-txt">Düzenli teklifler ve güncellemeler için bizi takip edin!</span>
+    </div>
+    <div class="ft-badge">✦ Haber Bülteni →</div>
+  </div>
+  <div class="ft-main">
+    <div>
+      <div class="ft-logo"><div class="ft-logo-ic"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 12H2L8 2Z" fill="white"/></svg></div>KariyerAI</div>
+      <p class="ft-desc">Yapay zekanın kariyer hayatınızı nasıl dönüştürebileceğini hayal edin. Biz bu dönüşümü mümkün kılıyoruz.</p>
+      <p class="ft-addr">Barbaros Mah. Şebboy Sok. No: 4/1<br>İç Kapı No: 2 Ataşehir/İstanbul<br>+90 534 359 0804<br>destek@kariyerai.com</p>
+    </div>
+    <div class="ft-col"><h4>Ürünler</h4><ul><li><a href="cv-builder.html">CV Builder</a></li><li><a href="cv-doctor.html">CV Doctor</a></li><li><a href="mulakat-kocu.html">AI Mülakat Koçu</a></li></ul></div>
+    <div class="ft-col"><h4>Şirket</h4><ul><li><a href="#">Hakkımızda</a></li><li><a href="#">Blog</a></li><li><a href="#">Fiyatlandırma</a></li><li><a href="#sss">SSS</a></li><li><a href="#">Merhaba De 👋</a></li></ul></div>
+    <div class="ft-col"><h4>Hukuki</h4><ul><li><a href="#">Kullanım Koşulları</a></li><li><a href="#">Gizlilik Politikası</a></li><li><a href="#">KVKK Aydınlatma</a></li><li><a href="#">Çerez Politikası</a></li><li><a href="#">Mesafeli Satış Sözl.</a></li></ul></div>
+  </div>
+  <div class="ft-bot">
+    <p>KariyerAI Yapay Zeka Teknolojileri A.Ş. — © 2024</p>
+    <div class="ft-bot-links"><a href="#">Gizlilik</a><a href="#">Koşullar</a><a href="#">Çerezler</a></div>
+  </div>
+</footer>
+
+<script>
+function setTab(el){document.querySelectorAll('.who-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active')}
+document.getElementById('ham').onclick=function(){document.getElementById('navLinks').classList.toggle('open')}
+document.querySelectorAll('.faq-q').forEach(q=>{q.onclick=function(){var it=this.parentElement;var open=it.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!open)it.classList.add('open')}})
+var io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1});
+document.querySelectorAll('.obs').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
